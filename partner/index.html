@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>1대 파트너 미팅 예약</title>
+<style>
+:root{--g:#2f6b52;--gd:#1f4d3a;--gl:#e8f2ec;--line:#d9e2dc;--bg:#f6f8f6;--tx:#1d2a24;--mut:#66756c;--warn:#b4531b;--warnbg:#fdf1e7;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:23px;margin:6px 0 4px;color:var(--gd)}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.card h2{font-size:17px;margin:0 0 10px;color:var(--gd)}
+.num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;text-align:center;line-height:24px;font-size:14px;margin-right:6px}
+.note{background:var(--gl);border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+.note.warn{background:var(--warnbg);color:#7a3a10}
+.opts{display:grid;gap:8px}
+.opt{display:block;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.opt input{margin-right:8px;transform:scale(1.2)}
+.opt b{font-size:16px}.opt small{display:block;color:var(--mut);margin-left:26px}
+.opt.on{border-color:var(--g);background:var(--gl)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;color:var(--tx);font-family:inherit}
+.pill.on{border-color:var(--g);background:var(--g);color:#fff}
+.pill[disabled]{opacity:.38;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.dow{text-align:center;font-size:12px;color:var(--mut)}
+.day{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 0;text-align:center;font-size:15px;cursor:pointer;min-height:48px;font-family:inherit;color:var(--tx)}
+.day small{display:block;font-size:10px;line-height:1.2;color:var(--mut)}
+.day.off{background:#f0f2f1;color:#a3aea8;cursor:not-allowed;border-color:#eceeed}
+.day.chk{background:var(--warnbg);border-color:#f0d2b8;color:#8a4a1c;cursor:not-allowed}
+.day.sel{border-color:var(--g);box-shadow:0 0 0 2px var(--g) inset}
+.day.has::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--g);margin:2px auto 0}
+.day.empty{visibility:hidden}
+.times{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{background:var(--gl);border-radius:999px;padding:6px 8px 6px 12px;font-size:14px}
+.chip button{border:0;background:none;font-size:16px;cursor:pointer;color:var(--mut);padding:0 4px}
+label.f{display:block;margin:12px 0 4px;font-weight:600;font-size:15px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+textarea{min-height:90px;resize:vertical}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:15px;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.5}
+.btn.sm{display:inline-block;width:auto;font-size:15px;padding:8px 14px;margin:6px 0 0}
+.err{color:#b3261e;font-size:15px;margin:8px 0;display:none;font-weight:600}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.copybox{background:#fff;border:1.5px dashed var(--g);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px;word-break:keep-all}
+.hide{display:none}
+a{color:var(--gd)}
+.foot{color:var(--mut);font-size:14px;margin-top:20px}
+.sumline{margin:4px 0}
+.test{background:#fff3cd;border:1px solid #e6cf7a;border-radius:10px;padding:8px 12px;font-size:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>미팅 일정 예약</h1>
+<p class="sub">1대 파트너님 전용이에요. 대표님이 열어 둔 시간 중에서 편하신 때를 골라 주세요.</p>
+<div class="note">12월 안의 가능한 날만 열려 있어요. 다른 날이나 급한 일은 카톡으로 말씀해 주세요.<br>고르신 시간은 대표님이 확인하신 뒤 카톡으로 확정해 드려요.</div>
+<div id="testbar" class="test hide">시험 모드예요. 신청해도 실제로 전송되지 않아요.</div>
+
+<div id="form">
+<div class="card"><h2><span class="num">1</span>미팅은 어떻게 하실래요?</h2>
+<div class="opts" id="types">
+<label class="opt"><input type="radio" name="mt" value="줌"><b>줌</b><small>화면을 보며 만나요 (줌 링크는 확정 때 보내 드려요)</small></label>
+<label class="opt"><input type="radio" name="mt" value="전화"><b>전화</b><small>대표님이 전화드려요</small></label>
+</div>
+<div class="err" id="e1"></div></div>
+
+<div class="card" id="c2"><h2><span class="num">2</span>시간을 골라 주세요</h2>
+<div class="f" style="font-weight:600;font-size:15px">예상 시간</div>
+<div class="row" id="durs" style="margin-top:6px"></div>
+<div style="margin-top:14px;font-weight:600;font-size:15px">날짜 <span style="font-weight:400;color:var(--mut)">(점 표시 = 가능한 날, 여러 날 골라도 돼요)</span></div>
+<div class="days" id="dowHead"></div><div class="days" id="days"></div>
+<div id="timesWrap" class="hide"><div style="margin-top:12px;font-weight:600;font-size:15px"><span id="selDayLabel"></span> 시작 시간</div><div class="times" id="times"></div></div>
+<div id="pickedWrap" class="hide"><div style="margin-top:14px;font-weight:600;font-size:15px">고른 시간 <span style="font-weight:400;color:var(--mut)">(최대 5개)</span></div><div class="chips" id="picked"></div></div>
+<div class="note warn" style="margin-top:12px">주황색 날은 확인이 필요해요. 전화나 카톡으로 문의해 주세요.</div>
+<div id="stale" class="err"></div>
+<div class="err" id="e2"></div></div>
+
+<div class="card"><h2><span class="num">3</span>신청하시는 분</h2>
+<label class="f" for="name">이름</label><input type="text" id="name" maxlength="30" autocomplete="name">
+<label class="f" for="org">소속 (예: 파트너 이름)</label><input type="text" id="org" maxlength="60" autocomplete="organization">
+<label class="f" for="phone">연락처 (휴대폰)</label><input type="tel" id="phone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+<label class="f" for="topic">나누고 싶은 이야기</label><textarea id="topic" maxlength="600"></textarea>
+<div class="hp"><label>웹사이트<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="err" id="e3"></div></div>
+
+<button class="btn" id="submit" type="button">신청하기</button>
+<div class="err" id="eAll"></div>
+</div>
+
+<div id="done" class="card hide"><h2>신청이 접수됐어요</h2>
+<p>접수번호 <b id="doneNo"></b></p>
+<div id="doneSum"></div>
+<div class="note">대표님이 확인하신 뒤 카톡으로 확정 안내를 드려요.</div>
+</div>
+
+<div class="foot">급한 일정이나 문의는 카톡으로 말씀해 주세요.<br><a id="telLink"></a> <a id="mailLink" style="display:none"></a><br><span id="gen" style="font-size:12px"></span></div>
+</div>
+
+<script>
+const CONFIG = {
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbzMfV7aWvT86k1TJkYqM0p3qbz3FXuamKpUHtIzyITtZwOjjAvlZPZD7ZfbCK7D_kMc_A/exec',                       // 구글 Apps Script 웹 앱 주소 (배포할 때 채워짐)
+  PHONE: '010-7750-1709',
+  EMAIL: 'mind7436@naver.com',
+  MAX_PICK: 5
+};
+const $ = id => document.getElementById(id);
+const DOW = ['일','월','화','수','목','금','토'];
+const TYPE_NAME = {online:'온라인'};
+const state = {type:'online', mt:null, dur:60, avail:null, taken:[], selDate:null, picks:[]};
+const toMin = s => { const [h,m]=s.split(':'); return +h*60 + +m; };
+const fmt = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+const dateLabel = iso => { const [y,m,d]=iso.split('-').map(Number); return `${m}월 ${d}일(${DOW[new Date(y,m-1,d).getDay()]})`; };
+
+$('telLink').textContent = CONFIG.PHONE; $('telLink').href = 'tel:' + CONFIG.PHONE.replace(/-/g,'');
+$('mailLink').textContent = CONFIG.EMAIL; $('mailLink').href = 'mailto:' + CONFIG.EMAIL;
+if (!CONFIG.ENDPOINT) $('testbar').classList.remove('hide');
+
+// 예상 시간 버튼
+[30,60,90,120].forEach(m => {
+  const b = document.createElement('button'); b.type='button'; b.className='pill'+(m===60?' on':''); b.dataset.m=m;
+  b.textContent = m<60 ? '30분' : m===60 ? '1시간' : m===90 ? '1시간 30분' : '2시간';
+  b.onclick = () => { state.dur=m; document.querySelectorAll('#durs .pill').forEach(x=>x.classList.toggle('on',x===b)); state.picks=[]; renderAll(); };
+  $('durs').appendChild(b);
+});
+DOW.forEach(d => { const e=document.createElement('div'); e.className='dow'; e.textContent=d; $('dowHead').appendChild(e); });
+
+document.querySelectorAll('input[name=mt]').forEach(r => r.onchange = () => { state.mt = r.value; syncOn(); });
+function syncOn(){ document.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o.querySelector('input').checked)); }
+
+function windowsFor(iso){
+  const d = state.avail.days[iso]; if(!d || !state.type) return [];
+  return d[state.type] || [];
+}
+function startsFor(iso){
+  const out = [];
+  windowsFor(iso).forEach(([a,b]) => {
+    let s = Math.ceil(toMin(a)/30)*30; const e = toMin(b);
+    for(; s + state.dur <= e; s += 30){
+      const end = s + state.dur;
+      const clash = state.taken.some(t => t.date===iso && toMin(t.start) < end && toMin(t.end) > s);
+      const okStart = !state.avail.days[iso].starts || state.avail.days[iso].starts.includes(fmt(s));
+      if(!clash && okStart) out.push(s);
+    }
+  });
+  return out;
+}
+function renderDays(){
+  const box = $('days'); box.innerHTML=''; if(!state.avail) return;
+  const isos = Object.keys(state.avail.days).sort();
+  const [y,m,d] = isos[0].split('-').map(Number);
+  for(let i=0;i<new Date(y,m-1,d).getDay();i++){ const e=document.createElement('div'); e.className='day empty'; box.appendChild(e); }
+  isos.forEach(iso => {
+    const info = state.avail.days[iso];
+    const b = document.createElement('button'); b.type='button'; b.className='day';
+    const dd = +iso.slice(8); const first = dd===1 || iso===isos[0];
+    b.innerHTML = (first ? `<small>${+iso.slice(5,7)}월</small>` : '') + dd;
+    const n = state.type ? startsFor(iso).length : 0;
+    if(info.check){ b.classList.add('chk'); b.disabled=true; b.title='확인 필요'; b.innerHTML += '<small>문의</small>'; }
+    else if(!state.type || n===0){ b.classList.add('off'); b.disabled=true; }
+    else { b.classList.add('has'); b.onclick = () => { state.selDate=iso; renderAll(); }; }
+    if(state.selDate===iso) b.classList.add('sel');
+    box.appendChild(b);
+  });
+}
+function renderTimes(){
+  const w = $('timesWrap');
+  if(!state.selDate){ w.classList.add('hide'); return; }
+  w.classList.remove('hide'); $('selDayLabel').textContent = dateLabel(state.selDate);
+  const box = $('times'); box.innerHTML='';
+  startsFor(state.selDate).forEach(s => {
+    const key = state.selDate+' '+fmt(s);
+    const b = document.createElement('button'); b.type='button'; b.className='pill'+(state.picks.some(p=>p.key===key)?' on':'');
+    b.textContent = fmt(s);
+    b.onclick = () => {
+      const i = state.picks.findIndex(p=>p.key===key);
+      if(i>=0) state.picks.splice(i,1);
+      else if(state.picks.length>=CONFIG.MAX_PICK){ showErr('e2','시간은 최대 '+CONFIG.MAX_PICK+'개까지 고를 수 있어요.'); return; }
+      else state.picks.push({key,date:state.selDate,start:fmt(s),end:fmt(s+state.dur)});
+      hideErr('e2'); renderAll();
+    };
+    box.appendChild(b);
+  });
+}
+function renderPicked(){
+  const box=$('picked'); box.innerHTML='';
+  state.picks.sort((a,b)=>a.key<b.key?-1:1).forEach(p => {
+    const c=document.createElement('span'); c.className='chip'; c.append(`${dateLabel(p.date)} ${p.start}~${p.end}`);
+    const x=document.createElement('button'); x.type='button'; x.textContent='✕'; x.setAttribute('aria-label','빼기');
+    x.onclick=()=>{ state.picks=state.picks.filter(q=>q!==p); renderAll(); }; c.appendChild(x); box.appendChild(c);
+  });
+  $('pickedWrap').classList.toggle('hide', !state.picks.length);
+  updateKakao();
+}
+function renderAll(){ renderDays(); renderTimes(); renderPicked(); }
+function updateKakao(){}
+
+function showErr(id,msg){ const e=$(id); e.textContent=msg; e.style.display='block'; }
+function hideErr(id){ $(id).style.display='none'; }
+
+async function load(){
+  try{
+    const r = await fetch('../availability.json?v='+Date.now(), {cache:'no-store'}); state.avail = await r.json();
+    const g = new Date(state.avail.generatedAt);
+    $('gen').textContent = '가능 시간 갱신: ' + (g.getMonth()+1) + '월 ' + g.getDate() + '일 ' + String(g.getHours()).padStart(2,'0') + ':' + String(g.getMinutes()).padStart(2,'0');
+    if(Date.now() - g.getTime() > 36*3600*1000) showErr('stale','가능 시간이 오래전 기준일 수 있어요. 신청 전에 전화·문자로 한 번 확인해 주세요.');
+  }catch(e){ showErr('stale','가능한 시간을 불러오지 못했어요. 잠시 뒤 다시 열어 보시거나 전화·문자로 문의해 주세요.'); state.avail={days:{}}; }
+  if(CONFIG.ENDPOINT){
+    try{ const r = await fetch(CONFIG.ENDPOINT+'?action=taken',{redirect:'follow'}); const j = await r.json(); if(j && j.ok) state.taken = j.taken||[]; }catch(e){}
+  }
+  renderAll();
+}
+
+$('submit').onclick = async () => {
+  ['e1','e2','e3','e4','eAll'].forEach(hideErr);
+  let bad=false;
+  const name=$('name').value.trim(), org=$('org').value.trim(), phone=$('phone').value.trim(), topic=$('topic').value.trim(), place='';
+  const method='kakao';
+  if(!state.mt){ showErr('e1','줌으로 할지 전화로 할지 골라 주세요.'); bad=true; }
+  if(!state.picks.length){ showErr('e2','가능한 시간을 하나 이상 골라 주세요.'); bad=true; }
+  if(!name || !org || !topic){ showErr('e3','이름, 소속, 나누고 싶은 이야기를 모두 적어 주세요.'); bad=true; }
+  else if(phone.replace(/\D/g,'').length < 9){ showErr('e3','연락처를 정확히 적어 주세요.'); bad=true; }
+  if(bad){ showErr('eAll','빠진 곳이 있어요. 위의 빨간 안내를 확인해 주세요.'); return; }
+  if($('website').value) return;   // 자동 입력 방지
+  const id = 'BK-' + Date.now().toString(36).toUpperCase();
+  const body = {action:'book', id, type:'online', typeName:'1대 파트너 미팅 · '+state.mt, place:'', durationMin:state.dur,
+    slots: state.picks.map(p=>({date:p.date,start:p.start,end:p.end})), name, org, phone, topic:'[1대 파트너 · '+state.mt+'] '+topic, method};
+  const btn=$('submit'); btn.disabled=true; btn.textContent='보내는 중…';
+  try{
+    if(CONFIG.ENDPOINT){
+      const r = await fetch(CONFIG.ENDPOINT,{method:'POST',body:JSON.stringify(body),redirect:'follow'});
+      const j = await r.json(); if(!j.ok) throw new Error(j.reason||'fail');
+    }
+    $('doneNo').textContent = id;
+    const sum=$('doneSum'); sum.innerHTML='';
+    const add=t=>{ const p=document.createElement('div'); p.className='sumline'; p.textContent=t; sum.appendChild(p); };
+    add('· 미팅 방법: '+state.mt);
+    body.slots.forEach(s=>add('· '+dateLabel(s.date)+' '+s.start+'~'+s.end));
+    $('form').classList.add('hide'); $('done').classList.remove('hide'); scrollTo(0,0);
+  }catch(e){
+    btn.disabled=false; btn.textContent='신청하기';
+    showErr('eAll','신청을 보내지 못했어요. 잠시 뒤 다시 눌러 보시거나 전화·문자로 알려 주세요.');
+  }
+};
+load();
+</script>
+</body>
+</html>

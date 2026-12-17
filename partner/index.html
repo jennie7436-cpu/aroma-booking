@@ -218,7 +218,7 @@ async function load(){
 }
 
 $('submit').onclick = async () => {
-  ['e1','e2','e3','e4','eAll'].forEach(hideErr);
+  ['e1','e2','e3','eAll'].forEach(hideErr);
   let bad=false;
   const name=$('name').value.trim(), org=$('org').value.trim(), phone=$('phone').value.trim(), topic=$('topic').value.trim(), place='';
   const method='kakao';

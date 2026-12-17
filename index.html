@@ -166,7 +166,8 @@ function startsFor(iso){
     for(; s + state.dur <= e; s += 30){
       const end = s + state.dur;
       const clash = state.taken.some(t => t.date===iso && toMin(t.start) < end && toMin(t.end) > s);
-      if(!clash) out.push(s);
+      const okStart = !state.avail.days[iso].starts || state.avail.days[iso].starts.includes(fmt(s));
+      if(!clash && okStart) out.push(s);
     }
   });
   return out;

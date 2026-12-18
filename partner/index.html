@@ -72,13 +72,10 @@ a{color:var(--gd)}
 <div class="err" id="e1"></div></div>
 
 <div class="card" id="c2"><h2><span class="num">2</span>시간을 골라 주세요</h2>
-<div class="f" style="font-weight:600;font-size:15px">예상 시간</div>
-<div class="row" id="durs" style="margin-top:6px"></div>
-<div style="margin-top:14px;font-weight:600;font-size:15px">날짜 <span style="font-weight:400;color:var(--mut)">(점 표시 = 가능한 날)</span></div>
+<div style="font-weight:600;font-size:15px">날짜 <span style="font-weight:400;color:var(--mut)">(점 표시 = 가능한 날)</span></div>
 <div class="days" id="dowHead"></div><div class="days" id="days"></div>
 <div id="timesWrap" class="hide"><div style="margin-top:12px;font-weight:600;font-size:15px"><span id="selDayLabel"></span> 시작 시간</div><div class="times" id="times"></div></div>
 <div id="pickedWrap" class="hide"><div style="margin-top:14px;font-weight:600;font-size:15px">고른 시간 <span style="font-weight:400;color:var(--mut)">(한 가지만 골라요)</span></div><div class="chips" id="picked"></div></div>
-<div class="note warn" style="margin-top:12px">주황색 날은 확인이 필요해요. 전화나 카톡으로 문의해 주세요.</div>
 <div id="stale" class="err"></div>
 <div class="err" id="e2"></div></div>
 
@@ -119,13 +116,6 @@ $('telLink').textContent = CONFIG.PHONE; $('telLink').href = 'tel:' + CONFIG.PHO
 $('mailLink').textContent = CONFIG.EMAIL; $('mailLink').href = 'mailto:' + CONFIG.EMAIL;
 if (!CONFIG.ENDPOINT) $('testbar').classList.remove('hide');
 
-// 예상 시간 버튼
-[30,60,90,120].forEach(m => {
-  const b = document.createElement('button'); b.type='button'; b.className='pill'+(m===60?' on':''); b.dataset.m=m;
-  b.textContent = m<60 ? '30분' : m===60 ? '1시간' : m===90 ? '1시간 30분' : '2시간';
-  b.onclick = () => { state.dur=m; document.querySelectorAll('#durs .pill').forEach(x=>x.classList.toggle('on',x===b)); state.picks=[]; renderAll(); };
-  $('durs').appendChild(b);
-});
 DOW.forEach(d => { const e=document.createElement('div'); e.className='dow'; e.textContent=d; $('dowHead').appendChild(e); });
 
 document.querySelectorAll('input[name=mt]').forEach(r => r.onchange = () => { state.mt = r.value; syncOn(); });

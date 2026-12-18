@@ -166,7 +166,7 @@ function startsFor(iso){
     for(; s + state.dur <= e; s += 30){
       const end = s + state.dur;
       const clash = state.taken.some(t => t.date===iso && toMin(t.start) < end && toMin(t.end) > s);
-      const okStart = !state.avail.days[iso].starts || state.avail.days[iso].starts.includes(fmt(s));
+      const okStart = !(state.avail.days[iso]||{}).starts || state.avail.days[iso].starts.includes(fmt(s));
       if(!clash && okStart) out.push(s);
     }
   });
@@ -174,11 +174,15 @@ function startsFor(iso){
 }
 function renderDays(){
   const box = $('days'); box.innerHTML=''; if(!state.avail) return;
-  const isos = Object.keys(state.avail.days).sort();
+  const keys = Object.keys(state.avail.days).sort();
+  if(!keys.length) return;
+  const isos = [];   // 빈 날짜(예: 1/1~1/3)도 자리를 채워 요일 칸이 맞게
+  for(let t=new Date(keys[0]+'T00:00:00'), end=new Date(keys[keys.length-1]+'T00:00:00'); t<=end; t.setDate(t.getDate()+1))
+    isos.push(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'));
   const [y,m,d] = isos[0].split('-').map(Number);
   for(let i=0;i<new Date(y,m-1,d).getDay();i++){ const e=document.createElement('div'); e.className='day empty'; box.appendChild(e); }
   isos.forEach(iso => {
-    const info = state.avail.days[iso];
+    const info = state.avail.days[iso] || {check:false};
     const b = document.createElement('button'); b.type='button'; b.className='day';
     const dd = +iso.slice(8); const first = dd===1 || iso===isos[0];
     b.innerHTML = (first ? `<small>${+iso.slice(5,7)}월</small>` : '') + dd;
@@ -269,7 +273,11 @@ $('submit').onclick = async () => {
   try{
     if(CONFIG.ENDPOINT){
       const r = await fetch(CONFIG.ENDPOINT,{method:'POST',body:JSON.stringify(body),redirect:'follow'});
-      const j = await r.json(); if(!j.ok) throw new Error(j.reason||'fail');
+      const j = await r.json();
+      if(!j.ok){
+        if(j.reason==='taken'){ state.taken=j.taken||[]; state.picks=[]; btn.disabled=false; btn.textContent='신청하기'; renderAll(); showErr('e2','방금 다른 분이 먼저 고른 시간이에요. 다른 시간을 골라 주세요.'); showErr('eAll','시간을 다시 골라 주세요.'); return; }
+        throw new Error(j.reason||'fail');
+      }
     }
     $('doneNo').textContent = id;
     const sum=$('doneSum'); sum.innerHTML='';

@@ -184,7 +184,7 @@ function renderDays(){
   isos.forEach(iso => {
     const info = state.avail.days[iso] || {check:false};
     const b = document.createElement('button'); b.type='button'; b.className='day';
-    const dd = +iso.slice(8); const first = dd===1 || iso===isos[0];
+    const dd = +iso.slice(8); const first = dd===1 || iso===isos[0] || iso.slice(5,7)!==isos[isos.indexOf(iso)-1].slice(5,7);
     b.innerHTML = (first ? `<small>${+iso.slice(5,7)}월</small>` : '') + dd;
     const n = state.type ? startsFor(iso).length : 0;
     if(info.check){ b.classList.add('chk'); b.disabled=true; b.title='확인 필요'; b.innerHTML += '<small>문의</small>'; }

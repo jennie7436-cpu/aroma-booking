@@ -60,7 +60,7 @@ a{color:var(--gd)}
 <div class="wrap">
 <h1>미팅 일정 예약</h1>
 <p class="sub">1대 파트너님 전용이에요. 대표님이 열어 둔 시간 중에서 편하신 때를 골라 주세요.</p>
-<div class="note">12월 안의 가능한 날만 열려 있어요. 다른 날이나 급한 일은 카톡으로 말씀해 주세요.<br>고르신 시간은 대표님이 확인하신 뒤 카톡으로 확정해 드려요.</div>
+<div class="note">열려 있는 날만 고를 수 있어요. 다른 날이나 급한 일은 카톡으로 말씀해 주세요.<br>고르신 시간은 대표님이 확인하신 뒤 카톡으로 확정해 드려요.</div>
 <div id="testbar" class="test hide">시험 모드예요. 신청해도 실제로 전송되지 않아요.</div>
 
 <div id="form">
@@ -164,7 +164,7 @@ function renderDays(){
   isos.forEach(iso => {
     const info = state.avail.days[iso] || {check:false};
     const b = document.createElement('button'); b.type='button'; b.className='day';
-    const dd = +iso.slice(8); const first = dd===1 || iso===isos[0];
+    const dd = +iso.slice(8); const first = dd===1 || iso===isos[0] || iso.slice(5,7)!==isos[isos.indexOf(iso)-1].slice(5,7);
     b.innerHTML = (first ? `<small>${+iso.slice(5,7)}월</small>` : '') + dd;
     const n = state.type ? startsFor(iso, true).length : 0;
     const free = state.type ? startsFor(iso).length : 0;
